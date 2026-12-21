@@ -30,7 +30,14 @@
 </header>
 <main>
 
-<script>if (location.pathname.indexOf('/demo/') === 0) location.replace('/demo/');</script>
+<script>
+// Директен линк към екран от демото (напр. /demo/product/…): GitHub Pages връща тази страница; пренасочваме към
+// демото с пътя като параметър — демото го връща в адреса, преди приложението да тръгне (scripts/web-demo-fix.mjs).
+if (location.pathname.indexOf('/demo/') === 0) {
+  var rest = location.pathname.slice('/demo/'.length) + location.search + location.hash;
+  location.replace('/demo/' + (rest ? '?__p=' + encodeURIComponent(rest) : ''));
+}
+</script>
 <section>
   <div class="wrap narrow center" style="padding:40px 0">
     <img src="/assets/owl.webp" alt="" width="200" height="228" style="width:200px;margin:0 auto 20px">
