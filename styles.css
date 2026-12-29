@@ -152,3 +152,5 @@ footer a { color: var(--muted); }
 @media (max-width: 520px) {
   .top nav .hide-sm { display: none; }
 }
+
+.doc a, .doc li, .doc p { overflow-wrap: anywhere; }
